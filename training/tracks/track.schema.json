@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/copilot-co/offering-orchestration-test/tracks/track.schema.json",
+  "title": "Training exercise track",
+  "description": "Describes one exercise track: how to set up a learner's app copy, which guides to publish, and what the environment needs. Paths are relative to the track folder unless noted.",
+  "type": "object",
+  "required": ["id", "title", "summary", "app", "environments", "requiredTools", "scenario", "exercises"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Matches the folder name under tracks/." },
+    "title": { "type": "string" },
+    "summary": { "type": "string", "description": "One sentence for a track picker." },
+    "readme": { "type": "string", "description": "Track overview guide.", "default": "README.md" },
+    "app": {
+      "type": "object",
+      "required": ["checkoutMarker", "verify"],
+      "additionalProperties": false,
+      "properties": {
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$", "description": "Inherited from appRepo in tracks/index.json." },
+        "ref": { "type": "string", "description": "Inherited from appRef in tracks/index.json." },
+        "checkoutMarker": { "type": "string", "description": "Path, relative to the app root, that only exists in a checkout of this app. Tooling uses it to refuse other directories." },
+        "verify": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "description": "Commands, run from the app root in order, that prove a checkout installs and passes its checks."
+        }
+      }
+    },
+    "environments": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["codespaces", "docker", "fork"] }
+    },
+    "requiredTools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "enum": ["node", "gh", "copilot-cli", "copilot-app", "gh-aw", "playwright"] },
+          "version": { "type": "string" },
+          "for": { "type": "string" }
+        }
+      }
+    },
+    "requiredFeatures": {
+      "type": "array",
+      "items": { "enum": ["copilot-automations", "copilot-projects", "usage-based-billing", "rulesets"] }
+    },
+    "optionalFeatures": {
+      "type": "array",
+      "description": "Preview or plan-dependent capabilities an exercise can use. Guides must offer the fallback.",
+      "items": {
+        "type": "object",
+        "required": ["id", "exercise", "availability", "fallback"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "exercise": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "availability": { "type": "string", "description": "Plan, policy or release stage needed to use it." },
+          "fallback": { "type": "string", "description": "What learners do when the feature is unavailable." }
+        }
+      }
+    },
+    "secrets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "setBy", "exercise"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "setBy": { "type": "string" },
+          "exercise": { "type": "integer", "minimum": 0, "maximum": 5 }
+        }
+      }
+    },
+    "repoSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actions": { "type": "boolean" },
+        "issues": { "type": "boolean" }
+      }
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "color"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "color": { "type": "string", "pattern": "^[0-9a-fA-F]{6}$" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "scenario": {
+      "type": "array",
+      "description": "Setup steps, run in order on a fresh app copy.",
+      "items": {
+        "type": "object",
+        "required": ["type", "from"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "enum": ["overlay", "assets", "issues", "branch-pr"] },
+          "from": { "type": "string" },
+          "to": { "type": "string", "description": "assets only: target folder in the app. Defaults to the app root." },
+          "commit": { "type": "string", "description": "overlay, assets, branch-pr: commit message." },
+          "branch": { "type": "string", "description": "branch-pr only." },
+          "title": { "type": "string", "description": "branch-pr only: pull request title." },
+          "body": { "type": "string", "description": "branch-pr only: file with the pull request body." }
+        }
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["n", "title", "guide"],
+        "additionalProperties": false,
+        "properties": {
+          "n": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "title": { "type": "string" },
+          "guide": { "type": "string" },
+          "dependsOn": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0, "maximum": 5 },
+            "description": "Earlier exercise numbers required first. Zero means the common setup."
+          },
+          "objectives": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" },
+            "description": "Learning objectives. The same objectives apply to every track; only the scenario changes."
+          },
+          "sharedSkills": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Folders under shared/skills/ that learners copy into .github/skills/ using the exercise guide."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,3 +1,8 @@
+## Start here
+
+Open the [training start guide](training/README.md) to set up your learner copy.
+Find the workshop guides in the [exercise list](training/tracks/feature-delivery/README.md#exercises).
+
 # MonaSupply
 
 MonaSupply is an internal operations application for managing a product catalog, tracking stock, and fulfilling orders. The **Overview** shows pending and confirmed orders, recent activity, and low-stock and out-of-stock products. The **Products**, **Inventory**, and **Orders** views provide the tools to act on that information.

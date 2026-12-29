@@ -1,0 +1,10 @@
+{
+  "appRepo": "copilot-co/MonaSupply-test-repo",
+  "appRef": "v1.0.1",
+  "tracks": [
+    {
+      "id": "feature-delivery",
+      "title": "Feature Delivery"
+    }
+  ]
+}

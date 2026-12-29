@@ -1,0 +1,181 @@
+{
+  "$schema": "../track.schema.json",
+  "id": "feature-delivery",
+  "title": "Feature Delivery",
+  "summary": "Coordinate supplier purchase orders across contracts, API, inventory, and the web app.",
+  "app": {
+    "checkoutMarker": "apps/api/src/app.ts",
+    "verify": [
+      "npm ci",
+      "npm run lint",
+      "npm run typecheck",
+      "npm test",
+      "npm run build"
+    ]
+  },
+  "environments": [
+    "codespaces",
+    "docker",
+    "fork"
+  ],
+  "requiredTools": [
+    {
+      "id": "node",
+      "version": "24.15+"
+    },
+    {
+      "id": "gh",
+      "for": "issues, branches, pull requests, rulesets, and agentic workflows"
+    },
+    {
+      "id": "copilot-cli",
+      "for": "later exercises and an option for Exercises 1 and 2"
+    },
+    {
+      "id": "copilot-app",
+      "for": "an option for every exercise, local automations in Exercise 3B, and optional Copilot Projects"
+    },
+    {
+      "id": "gh-aw",
+      "for": "Exercise 3A agentic workflow, installed during preflight"
+    }
+  ],
+  "requiredFeatures": [
+    "rulesets"
+  ],
+  "secrets": [
+    {
+      "name": "COPILOT_GITHUB_TOKEN",
+      "setBy": "Learner during the Exercise 3 preflight (shared/docs/automation-preflight.md) with gh aw secrets set, unless the workflow uses organization-billed copilot-requests: write",
+      "exercise": 3
+    }
+  ],
+  "optionalFeatures": [
+    {
+      "id": "copilot-web-cloud-agent",
+      "exercise": 1,
+      "availability": "Copilot cloud agent enabled on the learner repository with the scenario branch pushed, for Exercises 1, 2, and 5.",
+      "fallback": "Use Copilot CLI or the Copilot app with the prepared checkout."
+    },
+    {
+      "id": "copilot-app-orchestrate",
+      "exercise": 2,
+      "availability": "The /orchestrate built-in skill in the Copilot app. Not in Copilot CLI or Copilot on GitHub.com.",
+      "fallback": "Use /fleet for the parallel step with single-agent prompts for the ordered steps, or separate sessions with handoff briefs."
+    },
+    {
+      "id": "copilot-automations",
+      "exercise": 3,
+      "availability": "Local automations in the Copilot app. Cloud automations need a private or internal repository, a paid Copilot plan, write access, and Copilot cloud agent and automations allowed for the repository; they are not available in public repositories.",
+      "fallback": "Run the same prompt once in an ordinary Copilot session, evaluate it as a manual run, and watch the instructor demonstrate a shared cloud automation."
+    },
+    {
+      "id": "dynamic-workflows",
+      "exercise": 3,
+      "availability": "Public preview in the Copilot app, Copilot CLI with experimental features on, and the Copilot SDK. Not in Copilot on the web or on legacy request-based annual plans.",
+      "fallback": "Skip the optional challenge. No exercise depends on it."
+    },
+    {
+      "id": "copilot-projects",
+      "exercise": 5,
+      "availability": "Copilot Projects preview available in the Copilot app.",
+      "fallback": "Coordinate in a Copilot session and use the branch or pull request for human review."
+    }
+  ],
+  "repoSettings": {
+    "actions": true,
+    "issues": true
+  },
+  "labels": [
+    {
+      "name": "purchasing",
+      "color": "1f6feb",
+      "description": "Supplier purchasing feature work"
+    },
+    {
+      "name": "needs-decision",
+      "color": "fbca04",
+      "description": "Requires a human policy decision"
+    }
+  ],
+  "scenario": [
+    {
+      "type": "issues",
+      "from": "scenario/issues"
+    }
+  ],
+  "exercises": [
+    {
+      "n": 1,
+      "dependsOn": [
+        0
+      ],
+      "title": "Approaches to agent coordination",
+      "guide": "exercises/01-approaches-to-agent-coordination.md",
+      "objectives": [
+        "Evaluate a preconfigured agent team's responsibilities, tools, reporting contract, and gaps before delegating.",
+        "Map the team, then coordinate specialists through dependent stages, reconciling and validating their findings.",
+        "Select a coordination approach based on task complexity, dependencies, execution cost, and outcome quality."
+      ]
+    },
+    {
+      "n": 2,
+      "dependsOn": [
+        1
+      ],
+      "title": "Coordinating multiple agents",
+      "guide": "exercises/02-coordinating-multiple-agents.md",
+      "sharedSkills": [
+        "web-design-guidelines"
+      ],
+      "objectives": [
+        "Run independent work in parallel and dependent work in order, with one owner per shared file.",
+        "Hand a validated finding to implementation agents and check each handoff against evidence.",
+        "Integrate changes and verify them with the app's checks."
+      ]
+    },
+    {
+      "n": 3,
+      "dependsOn": [
+        2
+      ],
+      "title": "Automating workflows",
+      "guide": "exercises/03-automating-workflows.md",
+      "objectives": [
+        "Define, compile, review, and run an agentic workflow, checking its trigger, permissions, safe outputs, and execution environment, and evaluate its output against the business outcome.",
+        "Turn a weekly purchasing status into a Copilot automation, then evaluate its output, execution environment, ownership, and permissions.",
+        "Compare agentic workflows, Copilot automations, and dynamic workflows by trigger, execution, permissions, ownership, validation, and human approval."
+      ]
+    },
+    {
+      "n": 4,
+      "dependsOn": [
+        2,
+        3
+      ],
+      "title": "Guardrails and human control",
+      "guide": "exercises/04-guardrails-and-human-control.md",
+      "objectives": [
+        "Apply layered guardrails to agents, workflows, and repositories, distinguishing agent instructions from tool restrictions and execution environment controls.",
+        "Verify that workflow permissions, safe outputs, and repository rulesets are actually enforced before relying on them.",
+        "Keep consequential decisions with an accountable human owner and review an agent's plan before any execution."
+      ]
+    },
+    {
+      "n": 5,
+      "dependsOn": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "title": "Design your agent system",
+      "guide": "exercises/05-design-your-agent-system.md",
+      "objectives": [
+        "Design an agent system in Copilot around a business outcome, dependencies, access boundaries, and human checkpoints.",
+        "Choose and adapt coordination, automation, and controls as needed while delivering one bounded change.",
+        "Independently verify the change, leave it for human review, and evaluate what to reuse."
+      ]
+    }
+  ]
+}
